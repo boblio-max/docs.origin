@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f1e9"><title>Origin Tutorials — Learn by Building</title><meta name="description" content="Learn Origin by building real programs, from your first hello world to functions, GPIO control, robotics, and standalone binaries."><meta name="keywords" content="Origin, programming language, robotics, Python, Origin Systems"><meta property="og:type" content="website"><meta property="og:title" content="Origin Tutorials — Learn by Building"><meta property="og:description" content="Learn Origin by building real programs, from your first hello world to functions, GPIO control, robotics, and standalone binaries."><meta property="og:site_name" content="Origin"><meta name="twitter:card" content="summary"><link rel="icon" type="image/svg+xml" href="/images/origin-mark.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css"></head><body class="inner-page page-tutorials"><a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="announcement"><a href="/download.html#whats-new"><span class="announcement-tag">NEW RELEASE</span> Origin 1.7.34 is here <span class="announcement-detail">— a little more powerful.</span><span aria-hidden="true">↗</span></a></div>
+    <nav class="site-nav" aria-label="Main navigation"><div class="nav-inner"><a class="wordmark" href="/">origin<span class="wordmark-dot">.</span></a>
+    <div class="nav-links" id="navigation"><a href="/docs.html">Documentation</a><a href="/tutorials.html" aria-current="page">Learn</a><a href="/community.html">Community</a><a href="/osf.html">Origin Systems</a><a class="mobile-download" href="/download.html">Download Origin ↗</a></div><a class="nav-download" href="/download.html">Download <span aria-hidden="true">↗</span></a><button class="menu-toggle" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button></div></nav><main id="main-content">
+
+<header class="hero">
+<div class="container">
+<h1>Tutorials</h1>
+<p>Walk through real Origin programs — from hello world to hardware control.</p>
+</div>
+</header>
+<section class="section container">
+<h2 class="section-title">Hello, World</h2>
+<p>Origin scripts use the <code>.or</code> extension. Save this as <code>hello.or</code>:</p>
+<pre><code>print "Hello, World!"</code></pre>
+<p>Run it:</p>
+<div class="terminal-window">
+<div class="terminal-line"><span class="prompt">$</span> origin hello.or</div>
+<div class="terminal-line">Hello, World!</div>
+</div>
+<p><code>print</code> is a statement in Origin, not a function — no parentheses needed. Strings can use double or single quotes.</p>
+</section>
+<section class="section container">
+<h2 class="section-title">Variables and types</h2>
+<p>Variables are declared with <code>let</code> and can include an optional type annotation. If you omit the type, Origin infers it automatically (with a warning nudging you toward strict typing):</p>
+<pre><code>let name: str  = "Origin"
+let year: int  = 2026
+let e:  float = 2.71828
+let ok:  bool  = true
+
+# Type is inferred when omitted
+let count = 0</code></pre>
+<p>Constants use <code>const</code> and can't be reassigned:</p>
+<pre><code>const app_name: str = "Origin"
+# app_name = "Something else"  ← compile error</code></pre>
+</section>
+<section class="section container">
+<h2 class="section-title">A simple calculator</h2>
+<p>Origin supports standard arithmetic. Here's a calculator that reads user input:</p>
+<pre><code>print "WELCOME TO THE CALCULATOR"
+
+let x: float = float(input "Enter a number: ")
+let y: float = float(input "Enter another number: ")
+let op: str = input "Enter the operation (+, -, *, /): "
+
+print "Your result is..."
+if op == "+" {
+    print x + y
+} elif op == "-" {
+    print x - y
+} elif op == "*" {
+    print x * y
+} elif op == "/" {
+    print x / y
+}</code></pre>
+<div class="terminal-window">
+<div class="terminal-line"><span class="prompt">$</span> origin calc.or</div>
+<div class="terminal-line">WELCOME TO THE CALCULATOR</div>
+<div class="terminal-line">Enter a number: 10</div>
+<div class="terminal-line">Enter another number: 3</div>
+<div class="terminal-line">Enter the operation (+, -, *, /): *</div>
+<div class="terminal-line">Your result is...</div>
+<div class="terminal-line">30.0</div>
+</div>
+<p><code>input</code> reads a line of text. <code>float()</code> casts the string to a number. Type casting uses postfix syntax — <code>float(input "...")</code> chains naturally left to right.</p>
+</section>
+<section class="section container">
+<h2 class="section-title">Control flow</h2>
+<p>Origin's <code>if</code> / <code>elif</code> / <code>else</code> works like you'd expect. Conditions don't need parentheses:</p>
+<pre><code>let temp: int = 75
+
+if temp &gt; 80 {
+    print "Too hot"
+} elif temp &gt; 60 {
+    print "Just right"
+} else {
+    print "Too cold"
+}</code></pre>
+<h3>Loops</h3>
+<p>Use <code>for ... in range()</code> for counted iteration and <code>while</code> for condition-based:</p>
+<pre><code>for i in range(0, 5) {
+    print "Iteration"
+}
+
+let count: int = 0
+while count &lt; 3 {
+    print count
+    count = count + 1
+}</code></pre>
+</section>
+<section class="section container">
+<h2 class="section-title">Functions</h2>
+<p>Functions are defined with <code>def</code> (or <code>func</code> as an alias). Type annotations on parameters are optional but recommended:</p>
+<pre><code>def add(a: int, b: int) {
+    return a + b
+}
+
+def greet(name: str) {
+    print "Hello, " + name
+}
+
+let result: int = add(5, 3)
+print result
+greet("Origin")</code></pre>
+</section>
+<section class="section container">
+<h2 class="section-title">Controlling a servo (Raspberry Pi)</h2>
+<p>Origin's hardware syntax is the main reason it exists. On a Raspberry Pi with a servo on channel 0 of a PCA9685 driver:</p>
+<pre><code>set servo.angle 0, 90
+py {
+    import time
+    time.sleep(1)
+}
+set servo.angle 0, 180
+py {
+    import time
+    time.sleep(1)
+}
+set servo.angle 0, 0</code></pre>
+<p>The servo angle is automatically clamped to 0-180° — if you try to set 200, Origin silently caps it to 180. This prevents physical gear damage. Use <code>py { import time; time.sleep(...) }</code> for delays.</p>
+<h3>GPIO output</h3>
+<p>Drive a BCM pin high or low:</p>
+<pre><code>set pin 17, 1    # HIGH
+py {
+    import time
+    time.sleep(0.5)
+}
+set pin 17, 0    # LOW</code></pre>
+<p>When hardware isn't available (e.g., on a laptop), Origin falls back to <code>[SIM]</code> stubs — the same code runs without modification.</p>
+</section>
+<section class="section container">
+<h2 class="section-title">Calling Python libraries</h2>
+<p>Use <code>py {}</code> blocks to drop into Python for anything Origin doesn't handle natively:</p>
+<pre><code>py {
+    import math
+    import os
+    print("Python process ID:", os.getpid())
+    print("Sine of 90 degrees:", math.sin(math.pi / 2))
+}</code></pre>
+<p>Variables defined in <code>py {}</code> blocks are accessible from Origin code after the block exits, so you can use Python libraries and pass results back to Origin.</p>
+</section>
+<section class="section container">
+<h2 class="section-title">Using the standard library</h2>
+<p>Origin ships with <code>calc.or</code> (and <code>graph.or</code>) in <code>lib/</code>. Import them by name:</p>
+<pre><code>import calc
+
+let c = calc()
+print c.sin(0, "r")
+print c.cos(0, "d")
+print floor(3.7)   # 3
+print 7 // 2       # 3
+</code></pre>
+<p>Libraries are just <code>.or</code> files. You can write your own and put them next to your script — <code>import mylib</code> will pick them up automatically.</p>
+</section>
+<section class="section container">
+<h2 class="section-title">Building a standalone binary</h2>
+<p>Compile any <code>.or</code> script into a standalone executable with <code>build</code>:</p>
+<div class="terminal-window">
+<div class="terminal-line"><span class="prompt">$</span> origin build my_app.or</div>
+<div class="terminal-line">Building standalone binary...</div>
+<div class="terminal-line">Output: dist/my_app.exe</div>
+</div>
+<p>The output is a zero-dependency executable — no Python or Origin install needed on the target machine.</p>
+</section>
+
+
+</main><footer class="site-footer"><div class="container footer-top"><div><a class="wordmark" href="/"><img src="/images/origin-mark.svg" alt="" width="34" height="34">origin<span class="wordmark-dot">.</span></a><p>A little language for the things<br>that make a big difference.</p><a class="systems-link" href="/osf.html">PART OF ORIGIN SYSTEMS ↗</a></div><div class="footer-column"><span>THE LANGUAGE</span><a href="/docs.html">Documentation</a><a href="/tutorials.html">Tutorials</a><a href="/download.html">Download</a><a href="/cli.html">Origin CLI</a><a href="/repl.html">Try in your browser</a></div><div class="footer-column"><span>THE COMMUNITY</span><a href="https://github.com/boblio-max/origin" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="/community.html">Join the conversation</a><a href="/osf.html">Origin Systems</a><a href="/support.html">Support</a><a href="/others.html">Resources & brand assets</a></div></div><div class="container footer-bottom"><span>© 2026 Origin Systems. Built with intent.</span><a href="https://github.com/boblio-max/origin/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Open source. Open possibilities. ↗</a><a href="/archives.html">Previous releases</a></div></footer><script defer src="/site.js"></script></body></html>

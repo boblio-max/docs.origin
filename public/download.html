@@ -1,0 +1,233 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f1e9"><title>Download Origin</title><meta name="description" content="Download Origin 1.7.34 for Windows, or install on macOS, Linux, and Raspberry Pi. Explore installation instructions and release notes."><meta name="keywords" content="Origin, programming language, robotics, Python, Origin Systems"><meta property="og:type" content="website"><meta property="og:title" content="Download Origin"><meta property="og:description" content="Download Origin 1.7.34 for Windows, or install on macOS, Linux, and Raspberry Pi. Explore installation instructions and release notes."><meta property="og:site_name" content="Origin"><meta name="twitter:card" content="summary"><link rel="icon" type="image/svg+xml" href="/images/origin-mark.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css"></head><body class="inner-page page-download"><a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="announcement"><a href="/download.html#whats-new"><span class="announcement-tag">NEW RELEASE</span> Origin 1.7.34 is here <span class="announcement-detail">— a little more powerful.</span><span aria-hidden="true">↗</span></a></div>
+    <nav class="site-nav" aria-label="Main navigation"><div class="nav-inner"><a class="wordmark" href="/">origin<span class="wordmark-dot">.</span></a>
+    <div class="nav-links" id="navigation"><a href="/docs.html">Documentation</a><a href="/tutorials.html">Learn</a><a href="/community.html">Community</a><a href="/osf.html">Origin Systems</a><a class="mobile-download" href="/download.html">Download Origin ↗</a></div><a class="nav-download" href="/download.html">Download <span aria-hidden="true">↗</span></a><button class="menu-toggle" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button></div></nav><main id="main-content">
+
+<header class="hero container">
+<h1>Install Origin.</h1>
+<p>Start building intelligent systems today. Origin ships as a standalone toolchain for Windows, macOS, and
+            Linux — and as a one-command pip install for Raspberry Pi.</p>
+<div class="hero-actions">
+<a class="btn btn-primary" href="#quick-install">Quick Install</a>
+<a class="btn btn-secondary" href="#platforms">All Platforms</a>
+</div>
+<div class="one-liner" id="quick-install">
+<h3>One-command install</h3>
+<p>Works on Raspberry Pi, Linux x64, macOS, and Windows (with Python 3.10+)</p>
+<code>pip install origin-or</code>
+<p>
+                Then run: <code>origin hello.or</code>
+                 · 
+                <a href="#bytecode-vm">Bytecode VM</a>
+</p>
+</div>
+</header>
+<section class="section container" id="platforms">
+<h2 class="section-title">Choose your platform</h2>
+<div class="platform-grid">
+<div class="platform-card">
+<h3>Try in your browser <span class="badge badge-new">No install</span></h3>
+<p>Run Origin code instantly in your browser. No download, no setup, no Python required. Powered by Pyodide (WASM).</p>
+<a class="btn btn-primary" href="/repl.html">Launch REPL</a>
+</div>
+<div class="platform-card">
+<h3>Origin CLI <span class="badge badge-new">NEW</span></h3>
+<p>Install with one command. No Python required. Works on macOS, Linux, and Windows.</p>
+<pre><code># macOS / Linux
+curl -fsSL https://docs-origin.onrender.com/cliinstall.sh | sh
+
+# Windows (PowerShell)
+irm https://docs-origin.onrender.com/cliinstall.ps1 | iex</code></pre>
+<a class="btn btn-primary" href="/cli.html">CLI Docs</a>
+</div>
+<div class="platform-card npm-card">
+<h3>Raspberry Pi / ARM Linux <span class="badge badge-new">NEW</span></h3>
+<p>Native ARM support via <code>pip install</code>. Includes the bytecode VM for faster execution and optional hardware drivers for GPIO, servo, I2C, and SPI.</p>
+<pre><code>pip install origin-or</code></pre>
+<pre><code>origin hello.or</code></pre>
+<a class="btn btn-secondary" href="#pi-hardware">Pi Hardware Guide</a>
+</div>
+<div class="platform-card">
+<h3>Windows (x64)</h3>
+<p>Native <code>origin.exe</code> bundled with the PowerShell secure installer.</p>
+<a class="btn btn-primary" download="OriginInstallerV1.7.34.zip" href="/manus-storage/OriginInstallerV1.7.32_e6bda496.zip">Download .zip</a>
+<pre><code>Expand-Archive .\OriginInstallerV1.7.34.zip
+cd OriginInstallerV1.7.34
+.\secure_install.ps1
+origin --version</code></pre>
+</div>
+<div class="platform-card">
+<h3>macOS (Universal) <span class="badge badge-new">pip</span></h3>
+<p>Install via <code>pip install origin-or</code>. The standalone macOS bundle is in development — use the one-command pip install for now.</p>
+<pre><code>pip install origin-or
+origin hello.or</code></pre>
+</div>
+<div class="platform-card">
+<h3>Linux (x64)</h3>
+<p>Install via pip on any Linux distro. The standalone ELF binary is in development — use the one-command pip install for now.</p>
+<pre><code>pip install origin-or
+origin hello.or</code></pre>
+</div>
+</div>
+</section>
+<section class="section container" id="whats-new">
+<h2 class="section-title">What's new in v1.7.34?</h2>
+<div class="content-grid">
+<div class="content-block">
+<p><strong>Execute command support:</strong> the <code>execute command "..."</code> statement runs a shell command (PowerShell on Windows) and captures its stdout.</p>
+<p>The bundled <code>origin.toml</code> carries a JS-shaped dialect plus the <code>test</code> mapping; the bytecode VM precompiles exact dialect mappings.</p>
+<ul>
+<li>• <strong>execute:</strong> <code>execute command "echo hi"</code> runs a shell command and returns its output.</li>
+<li>• <strong>Version bump:</strong> v1.7.31 → v1.7.32 across pip package, CLI, installer, and docs.</li>
+</ul>
+</div>
+</div>
+</section>
+<section class="section container" id="bytecode-vm">
+<h2 class="section-title">Bytecode VM &amp; Native Performance</h2>
+<p>Origin v1.8 introduces a bytecode compiler and stack-based virtual machine that replaces the
+           AST-to-Python code generator. The VM is available in three backends, each with a different
+           speed profile:</p>
+<div aria-label="Scrollable reference table" class="table-scroll" role="region" tabindex="0"><table class="compare-table">
+<thead>
+<tr>
+<th>Backend</th>
+<th>Speed (vs Python interpreter)</th>
+<th>Setup</th>
+<th>Best for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Python bytecode VM</strong></td>
+<td>~3-5x faster</td>
+<td>Included in <code>pip install</code></td>
+<td>General use, Raspberry Pi</td>
+</tr>
+<tr>
+<td><strong>Java VM</strong> <span class="badge badge-fast">10-50x</span></td>
+<td>~10-50x faster</td>
+<td><code>apt install openjdk-17-jdk</code></td>
+<td>Performance-critical workloads</td>
+</tr>
+<tr>
+<td><strong>GraalVM native</strong> <span class="badge badge-fast">20-80x</span></td>
+<td>~20-80x faster</td>
+<td>Build once with native-image</td>
+<td>Embedded systems, production</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Run with the bytecode VM</h3>
+<p>The bytecode VM is available in the <code>origin-or</code> pip package. Use it programmatically:</p>
+<pre><code>from origin.lexer import lex
+from origin.parser import Parser
+from origin.bc.to_byte import Compiler
+from origin.bc.svm import sVM
+
+code = ['print "hello from bytecode VM"']
+tokens = lex(code)
+ast = Parser(tokens).program()
+compiler = Compiler()
+compiler.compile(ast)
+sVM(compiler.bytecode, compiler.constants).run()</code></pre>
+<h3>Java VM on Raspberry Pi</h3>
+<p>The Java VM is a 1:1 port of the Python bytecode VM, with JIT compilation via the HotSpot
+           JVM for 10-50x speed over the Python interpreter. Source is bundled in the pip package:</p>
+<pre><code># On your Pi:
+sudo apt install openjdk-17-jdk
+cd ~/.local/lib/python3.11/site-packages/origin/bc/JavaImplement
+javac *.java
+
+# Compile .or → .obc on any machine:
+python -m origin.bc.dump_obc hello.or hello.obc
+
+# Copy hello.obc to Pi and run:
+java Main hello.obc</code></pre>
+</section>
+<section class="section container" id="pi-hardware">
+<h2 class="section-title">Raspberry Pi hardware support</h2>
+<p>On Raspberry Pi OS, install the hardware drivers for GPIO, servo, I2C, and SPI:</p>
+<pre><code>pip install origin-or[pi]</code></pre>
+<p>This installs <code>RPi.GPIO</code>, <code>adafruit-circuitpython-servokit</code>, and
+           <code>smbus2</code>. When hardware is absent, Origin gracefully falls back to <code>[SIM]</code>
+           stubs — the same code runs on any platform without modification.</p>
+<p>Example — blink an LED:</p>
+<pre><code># blink.or
+let pin: int = 17
+for i in range(0, 10) {
+    set pin 17, 1
+    py {
+        import time
+        time.sleep(0.5)
+    }
+    set pin 17, 0
+    py {
+        import time
+        time.sleep(0.5)
+    }
+}</code></pre>
+<pre><code>origin blink.or</code></pre>
+</section>
+<section class="section container">
+<h2 class="section-title">How the secure installer works</h2>
+<div class="content-grid">
+<div class="content-block">
+<h3>1. Integrity check</h3>
+<p>The installer recomputes the SHA-256 of the binary and compares it to the
+                   <code>SHA256SUMS</code> file shipped in the bundle. A tampered or corrupted
+                   binary is rejected before anything is written to disk.</p>
+</div>
+<div class="content-block">
+<h3>2. Per-user install</h3>
+<p>Origin installs into your user profile (Windows: <code>%USERPROFILE%\.origin\bin</code>;
+                   macOS / Linux: <code>~/.origin/bin</code> or <code>$XDG_DATA_HOME/origin/bin</code>).
+                   No admin elevation required.</p>
+</div>
+<div class="content-block">
+<h3>3. PATH prepend</h3>
+<p>The install directory is <em>prepended</em> to your <code>PATH</code> so the real
+                   Origin binary resolves before anything in <code>/usr/bin</code>, <code>/usr/local/bin</code>,
+                   or <code>C:\Windows</code>. This guards against PATH-hijacking attacks.</p>
+</div>
+</div>
+</section>
+<section class="section container">
+<h2 class="section-title">Verify your installation</h2>
+<div class="content-grid">
+<div class="content-block">
+<p>Open a new terminal session so the updated <code>PATH</code> takes effect, then run:</p>
+<div class="terminal-window">
+<div class="terminal-line"><span class="prompt">$</span> origin --version</div>
+<div class="terminal-line">Origin Programming Language v1.7.34
+                    </div>
+</div>
+<p>
+                    From there, run any <code>.or</code> script: <code>origin hello.or</code>, or compile one
+                    to a fresh standalone binary with <code>origin build my_app.or</code>.
+                </p>
+</div>
+</div>
+</section>
+<section class="section container">
+<h2 class="section-title">What's included?</h2>
+<div class="content-grid">
+<div class="content-block">
+<p>Every installer bundle provides the same toolchain regardless of platform:</p>
+<ul>
+<li>• <strong>origin binary:</strong> The core compiler and
+                        runtime engine.</li>
+<li>• <strong>Origin Builder:</strong> Tooling to compile your
+                        scripts into standalone executables.</li>
+<li>• <strong>Module System:</strong> Full support for multi-file
+                        projects and namespacing (<code>calc.or</code>, <code>graph.or</code>).</li>
+<li>• <strong>Hardware Drivers:</strong> Pre-bundled, gracefully degrading to <code>[SIM]</code>
+                        stubs when real hardware is unavailable.</li>
+<li>• <strong>Bytecode VM:</strong> Stack-based virtual machine with 74 opcodes, included in the pip package.</li>
+<li>• <strong>IMU Sensor Support:</strong> Native driver for <code>mpu6050</code> and compatible MEMS IMU chips — read <code>accel</code>, <code>gyro</code>, and <code>temp</code> with a single line of Origin.</li>
+</ul>
+</div>
+</div>
+</section>
+
+</main><footer class="site-footer"><div class="container footer-top"><div><a class="wordmark" href="/"><img src="/images/origin-mark.svg" alt="" width="34" height="34">origin<span class="wordmark-dot">.</span></a><p>A little language for the things<br>that make a big difference.</p><a class="systems-link" href="/osf.html">PART OF ORIGIN SYSTEMS ↗</a></div><div class="footer-column"><span>THE LANGUAGE</span><a href="/docs.html">Documentation</a><a href="/tutorials.html">Tutorials</a><a href="/download.html">Download</a><a href="/cli.html">Origin CLI</a><a href="/repl.html">Try in your browser</a></div><div class="footer-column"><span>THE COMMUNITY</span><a href="https://github.com/boblio-max/origin" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="/community.html">Join the conversation</a><a href="/osf.html">Origin Systems</a><a href="/support.html">Support</a><a href="/others.html">Resources & brand assets</a></div></div><div class="container footer-bottom"><span>© 2026 Origin Systems. Built with intent.</span><a href="https://github.com/boblio-max/origin/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Open source. Open possibilities. ↗</a><a href="/archives.html">Previous releases</a></div></footer><script defer src="/site.js"></script></body></html>

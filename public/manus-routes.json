@@ -1,0 +1,56 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "Origin \u2014 The language for your next big idea"
+    },
+    {
+      "path": "/archives.html",
+      "title": "Origin | Archives"
+    },
+    {
+      "path": "/cli.html",
+      "title": "Origin CLI"
+    },
+    {
+      "path": "/community.html",
+      "title": "Origin Community \u2014 Join the Discussion"
+    },
+    {
+      "path": "/docs.html",
+      "title": "Origin Documentation \u2014 Complete Reference"
+    },
+    {
+      "path": "/download.html",
+      "title": "Download Origin"
+    },
+    {
+      "path": "/logOr.html",
+      "title": "Welcome to Origin"
+    },
+    {
+      "path": "/osf.html",
+      "title": "Origin Systems"
+    },
+    {
+      "path": "/others.html",
+      "title": "Origin \u2014 Additional Resources"
+    },
+    {
+      "path": "/repl.html",
+      "title": "Origin REPL \u2014 Try It in Your Browser"
+    },
+    {
+      "path": "/support.html",
+      "title": "Origin Support \u2014 We're Here to Help"
+    },
+    {
+      "path": "/tutorials.html",
+      "title": "Origin Tutorials \u2014 Learn by Building"
+    },
+    {
+      "path": "/ecosystem/origin-codegen-model.html",
+      "title": "Origin Codegen Model \u2014 AI-Powered Origin Code Generation"
+    }
+  ]
+}

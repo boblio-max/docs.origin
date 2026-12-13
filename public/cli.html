@@ -1,0 +1,194 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f1e9"><title>Origin CLI</title><meta name="description" content="Install the Origin CLI, run programs, scaffold projects, and manage language support from a single command-line interface."><meta name="keywords" content="Origin, programming language, robotics, Python, Origin Systems"><meta property="og:type" content="website"><meta property="og:title" content="Origin CLI"><meta property="og:description" content="Install the Origin CLI, run programs, scaffold projects, and manage language support from a single command-line interface."><meta property="og:site_name" content="Origin"><meta name="twitter:card" content="summary"><link rel="icon" type="image/svg+xml" href="/images/origin-mark.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css"></head><body class="inner-page page-cli"><a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="announcement"><a href="/download.html#whats-new"><span class="announcement-tag">NEW RELEASE</span> Origin 1.7.33 is here <span class="announcement-detail">— a little more powerful.</span><span aria-hidden="true">↗</span></a></div>
+    <nav class="site-nav" aria-label="Main navigation"><div class="nav-inner"><a class="wordmark" href="/">origin<span class="wordmark-dot">.</span></a>
+    <div class="nav-links" id="navigation"><a href="/docs.html">Documentation</a><a href="/tutorials.html">Learn</a><a href="/community.html">Community</a><a href="/osf.html">Origin Systems</a><a class="mobile-download" href="/download.html">Download Origin ↗</a></div><a class="nav-download" href="/download.html">Download <span aria-hidden="true">↗</span></a><button class="menu-toggle" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button></div></nav><main id="main-content">
+
+<header class="cli-hero container">
+<h1>Origin CLI</h1>
+<p class="tagline">The fastest way to run Origin. One command to install, zero dependencies, works everywhere.</p>
+<div class="os-tabs">
+<button class="os-tab active" onclick="switchOS('unix')">macOS / Linux</button>
+<button class="os-tab" onclick="switchOS('windows')">Windows</button>
+</div>
+<div class="install-box">
+<div class="os-panel active" id="panel-unix">
+<div class="install-row">
+<span class="dollar">$</span>
+<code id="install-code-unix">curl -fsSL https://docs-origin.onrender.com/cliinstall.sh | sh</code>
+<button class="copy-btn" onclick="copyCmd('unix')">Copy</button>
+</div>
+</div>
+<div class="os-panel" id="panel-windows">
+<div class="install-row">
+<span class="dollar">PS&gt;</span>
+<code id="install-code-windows">irm https://docs-origin.onrender.com/cliinstall.ps1 | iex</code>
+<button class="copy-btn" onclick="copyCmd('windows')">Copy</button>
+</div>
+</div>
+<p class="install-note">Then run <code>origin cli</code> to start the interactive CLI, or <code>origin code.or</code> to run a file directly.</p>
+</div>
+</header>
+<section class="section container" id="features">
+<h2 class="section-title">Built for developers</h2>
+<div class="features-grid">
+<div class="feature-card">
+<span class="feature-icon">↗</span>
+<h3>Instant Install</h3>
+<p>One command. No Python, no pip, no package managers. Just curl and go.</p>
+</div>
+<div class="feature-card">
+<span class="feature-icon">↗</span>
+<h3>Project Scaffolding</h3>
+<p>Create new Origin projects with <code>origin create</code>. Folder structure generated instantly.</p>
+</div>
+<div class="feature-card">
+<span class="feature-icon">↗</span>
+<h3>Run Anything</h3>
+<p>Execute <code>.or</code>, <code>.py</code>, and <code>.java</code> files from one interface.</p>
+</div>
+<div class="feature-card">
+<span class="feature-icon">↗</span>
+<h3>Direct Execution</h3>
+<p>Run files straight from the command line: <code>origin code.or</code>, <code>origin script.py</code>.</p>
+</div>
+<div class="feature-card">
+<span class="feature-icon">↗</span>
+<h3>Interactive REPL</h3>
+<p>Test code snippets live. Just type <code>origin cli</code> to start.</p>
+</div>
+<div class="feature-card">
+<span class="feature-icon">↗</span>
+<h3>Language Manager</h3>
+<p>Install, update, and uninstall Origin language support with <code>origin install</code>.</p>
+</div>
+</div>
+</section>
+<section class="section container">
+<h2 class="section-title">See it in action</h2>
+<div class="terminal">
+<div class="terminal-chrome">
+<div class="terminal-dot"></div>
+<div class="terminal-dot"></div>
+<div class="terminal-dot"></div>
+<div class="terminal-title">bash</div>
+</div>
+<div class="terminal-body">
+<span class="line"><span class="prompt">$ </span><span class="cmd">curl -fsSL https://docs-origin.onrender.com/cliinstall.sh | sh</span></span>
+<span class="line"><span class="dim"></span></span>
+<span class="line"><span class="dim">  ▼████▼▼▼▼▼▼▼     ▼▼▼▼▼▼▼▼▼▼▼  ▼▼    ▼▼▼▼▼▼▼▼    ▼▼   ▼▼▼▼▼▼▼▼▼▼</span></span>
+<span class="line"><span class="dim">███    ███   ███    ███ ███  ███      ███ ███  ██████████</span></span>
+<span class="line"><span class="cyan">Origin CLI Installer</span></span>
+<span class="line"><span class="yellow">Detected: linux x86_64</span></span>
+<span class="line"><span class="dim">Downloading from: https://github.com/.../origin</span></span>
+<span class="line"><span class="dim">Installing to /usr/local/bin/origin...</span></span>
+<span class="line"><span class="green">Installed origin to /usr/local/bin/origin</span></span>
+<span class="line"><span class="green">Installation complete!</span></span>
+<span class="line"></span>
+<span class="line"><span class="prompt">$ </span><span class="cmd">origin cli</span></span>
+<span class="line"><span class="cyan">Welcome to the Origin Interactive CLI!</span></span>
+<span class="line"><span class="dim">Type 'origin help' for a list of commands.</span></span>
+<span class="line"><span class="green">&gt; </span><span class="dim">_</span></span>
+</div>
+</div>
+</section>
+<section class="section container" id="compare">
+<h2 class="section-title">Why CLI?</h2>
+<div aria-label="Scrollable reference table" class="table-scroll" role="region" tabindex="0"><table class="compare-table">
+<thead>
+<tr>
+<th>Method</th>
+<th>Python Required</th>
+<th>Standalone</th>
+<th>Auto-Update</th>
+<th>Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>curl / irm</strong> <span class="badge-inline badge-recommended">RECOMMENDED</span></td>
+<td><span class="check">✓ No</span></td>
+<td><span class="check">✓</span></td>
+<td><span class="check">✓</span></td>
+<td>Quick setup, any machine</td>
+</tr>
+<tr>
+<td><strong>pip install</strong></td>
+<td>Yes (3.10+)</td>
+<td><span class="cross">✗</span></td>
+<td><span class="check">✓</span></td>
+<td>Python projects, Raspberry Pi</td>
+</tr>
+<tr>
+<td><strong>Manual download</strong></td>
+<td><span class="check">✓ No</span></td>
+<td><span class="check">✓</span></td>
+<td><span class="cross">✗</span></td>
+<td>Air-gapped systems</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section class="section container">
+<h2 class="section-title">Commands</h2>
+<p>Everything you need from a single binary.</p>
+<div class="cmd-grid">
+<div class="cmd-item">
+<code>origin cli</code>
+<span>Start interactive CLI</span>
+</div>
+<div class="cmd-item">
+<code>origin &lt;file&gt;.or</code>
+<span>Run an Origin file</span>
+</div>
+<div class="cmd-item">
+<code>origin &lt;file&gt;.py</code>
+<span>Run a Python file</span>
+</div>
+<div class="cmd-item">
+<code>origin &lt;file&gt;.java</code>
+<span>Compile and run Java</span>
+</div>
+<div class="cmd-item">
+<code>origin c &lt;file&gt;.java</code>
+<span>Compile a Java file</span>
+</div>
+<div class="cmd-item">
+<code>origin create</code>
+<span>Scaffold a new project</span>
+</div>
+<div class="cmd-item">
+<code>origin in &lt;path&gt;</code>
+<span>Change working directory</span>
+</div>
+<div class="cmd-item">
+<code>origin install &lt;lang&gt;</code>
+<span>Install a language</span>
+</div>
+</div>
+</section>
+<section class="cli-cta container">
+<h2>Start building with Origin</h2>
+<div class="os-tabs">
+<button class="os-tab active" onclick="switchOS2('unix')">macOS / Linux</button>
+<button class="os-tab" onclick="switchOS2('windows')">Windows</button>
+</div>
+<div class="install-box">
+<div class="os-panel active" id="panel2-unix">
+<div class="install-row">
+<span class="dollar">$</span>
+<code>curl -fsSL https://docs-origin.onrender.com/cliinstall.sh | sh</code>
+<button class="copy-btn" onclick="copyCmd('unix')">Copy</button>
+</div>
+</div>
+<div class="os-panel" id="panel2-windows">
+<div class="install-row">
+<span class="dollar">PS&gt;</span>
+<code>irm https://docs-origin.onrender.com/cliinstall.ps1 | iex</code>
+<button class="copy-btn" onclick="copyCmd('windows')">Copy</button>
+</div>
+</div>
+</div>
+</section>
+
+
+</main><footer class="site-footer"><div class="container footer-top"><div><a class="wordmark" href="/"><img src="/images/origin-mark.svg" alt="" width="34" height="34">origin<span class="wordmark-dot">.</span></a><p>A little language for the things<br>that make a big difference.</p><a class="systems-link" href="/osf.html">PART OF ORIGIN SYSTEMS ↗</a></div><div class="footer-column"><span>THE LANGUAGE</span><a href="/docs.html">Documentation</a><a href="/tutorials.html">Tutorials</a><a href="/download.html">Download</a><a href="/cli.html">Origin CLI</a><a href="/repl.html">Try in your browser</a></div><div class="footer-column"><span>THE COMMUNITY</span><a href="https://github.com/boblio-max/origin" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="/community.html">Join the conversation</a><a href="/osf.html">Origin Systems</a><a href="/support.html">Support</a><a href="/others.html">Resources & brand assets</a></div></div><div class="container footer-bottom"><span>© 2026 Origin Systems. Built with intent.</span><a href="https://github.com/boblio-max/origin/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Open source. Open possibilities. ↗</a><a href="/archives.html">Previous releases</a></div></footer><script defer src="/site.js"></script></body></html>

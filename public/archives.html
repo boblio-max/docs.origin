@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f1e9"><title>Origin | Archives</title><meta name="description" content="Browse previous stable releases of Origin, with preserved release notes, installer downloads, and source code links."><meta name="keywords" content="Origin, programming language, robotics, Python, Origin Systems"><meta property="og:type" content="website"><meta property="og:title" content="Origin | Archives"><meta property="og:description" content="Browse previous stable releases of Origin, with preserved release notes, installer downloads, and source code links."><meta property="og:site_name" content="Origin"><meta name="twitter:card" content="summary"><link rel="icon" type="image/svg+xml" href="/images/origin-mark.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css"></head><body class="inner-page page-archives"><a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="announcement"><a href="/download.html#whats-new"><span class="announcement-tag">NEW RELEASE</span> Origin 1.7.33 is here <span class="announcement-detail">— a little more powerful.</span><span aria-hidden="true">↗</span></a></div>
+    <nav class="site-nav" aria-label="Main navigation"><div class="nav-inner"><a class="wordmark" href="/">origin<span class="wordmark-dot">.</span></a>
+    <div class="nav-links" id="navigation"><a href="/docs.html">Documentation</a><a href="/tutorials.html">Learn</a><a href="/community.html">Community</a><a href="/osf.html">Origin Systems</a><a class="mobile-download" href="/download.html">Download Origin ↗</a></div><a class="nav-download" href="/download.html">Download <span aria-hidden="true">↗</span></a><button class="menu-toggle" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button></div></nav><main id="main-content">
+
+<main>
+<header class="archive-hero">
+<div class="container">
+<h1>Legacy Versions</h1>
+<p class="subtitle">Access previous stable releases of the Origin toolchain. We recommend using the
+                    latest version for the best experience.</p>
+</div>
+</header>
+<div class="container">
+<div class="version-grid">
+<!-- v1.7.20 (August 2026) -->
+<div class="version-card">
+<div class="version-header">
+<div class="version-info">
+<h2>v1.7.20 <span class="version-tag">Latest</span></h2>
+</div>
+<span class="version-date">Released August 23, 2026</span>
+</div>
+<div class="version-content">
+<div class="version-description">
+                            Adds a GUI automation library (<code>import gui</code> / <code>GUI</code> class wrapping <code>pyautogui</code> for mouse, keyboard, screenshot and dialogs) and a <code>run command "..."</code> shell-execution construct (<code>run command "echo hello"</code> via <code>subprocess.run</code>), plus bytecode VM stability fixes — isolated <code>parallel</code> threads, <code>0xFF</code> read handling, and hardware-call constant fixes.
+                        </div>
+<div class="version-actions">
+<a class="source-btn" href="https://pypi.org/project/origin-or/1.7.20/" rel="noopener noreferrer" target="_blank">PyPI Package</a>
+<a class="source-btn" href="https://github.com/boblio-max/origin/tree/v1.7.20" rel="noopener noreferrer" target="_blank">Source Code</a>
+</div>
+</div>
+</div>
+<!-- v1.7.19 (August 2026) -->
+<div class="version-card">
+<div class="version-header">
+<div class="version-info">
+<h2>v1.7.19 <span class="version-tag">Stable</span></h2>
+</div>
+<span class="version-date">Released August 4, 2026</span>
+</div>
+<div class="version-content">
+<div class="version-description">
+                            Adds multi-assignment declarations (<code>let a, b = 1, 2</code>) with per-name type annotations (<code>let p, q: int, str = 6, "hi"</code>), stricter type checking on <code>let</code> across both the interpreter and the bytecode VM, <code>__file__</code> support so library imports resolve inside the package, and a greatly expanded HuggingFace-style transformer library (device selection, tokenization, generation, evaluation, LoRA adapters, and a one-shot <code>run_pipeline</code> fine-tuner).
+                        </div>
+<div class="version-actions">
+<a class="source-btn" href="https://pypi.org/project/origin-or/1.7.19/" rel="noopener noreferrer" target="_blank">PyPI Package</a>
+<a class="source-btn" href="https://github.com/boblio-max/origin/tree/v1.7.19" rel="noopener noreferrer" target="_blank">Source Code</a>
+</div>
+</div>
+</div>
+<!-- v1.7.18 (August 2026) -->
+<div class="version-card">
+<div class="version-header">
+<div class="version-info">
+<h2>v1.7.18 <span class="version-tag">Stable</span></h2>
+</div>
+<span class="version-date">Released August 2, 2026</span>
+</div>
+<div class="version-content">
+<div class="version-description">
+                            Adds built-in <code>floor</code> and <code>ceil</code> keyword functions (<code>print floor(3.7)</code> → <code>3</code>, <code>print ceil(3.2)</code> → <code>4</code>), floor division with <code>//</code> (<code>print 7 // 2</code> → <code>3</code>), a <code>skip</code> alias for <code>continue</code>, and precise syntax-error diagnostics that report the exact line and column with a caret pointer and a helpful suggestion.
+                        </div>
+<div class="version-actions">
+<a class="source-btn" href="https://pypi.org/project/origin-or/1.7.18/" rel="noopener noreferrer" target="_blank">PyPI Package</a>
+<a class="source-btn" href="https://github.com/boblio-max/origin/tree/v1.7.18" rel="noopener noreferrer" target="_blank">Source Code</a>
+</div>
+</div>
+</div>
+<!-- v1.7.16 (August 2026) -->
+<div class="version-card">
+<div class="version-header">
+<div class="version-info">
+<h2>v1.7.16 <span class="version-tag">Stable</span></h2>
+</div>
+<span class="version-date">Released August 1, 2026</span>
+</div>
+<div class="version-content">
+<div class="version-description">
+                            Adds a built-in <code>pi</code> constant (<code>print pi</code> → <code>3.141592653589793</code>) and the <code>abs</code> keyword function (<code>print abs(-5)</code> → <code>5</code>) for absolute value of numeric literals. Includes the v1.7.15 additions of typed parameters, typed class fields, type-aware casts on builtin arguments, auto-inference for untyped declarations, a <code>range(start, end, step)</code> step argument, and stricter const immutability.
+                        </div>
+<div class="version-actions">
+<a class="source-btn" href="https://pypi.org/project/origin-or/1.7.16/" rel="noopener noreferrer" target="_blank">PyPI Package</a>
+<a class="source-btn" href="https://github.com/boblio-max/origin/tree/v1.7.16" rel="noopener noreferrer" target="_blank">Source Code</a>
+</div>
+</div>
+</div>
+<!-- v1.7.15 (July 2026) -->
+<div class="version-card">
+<div class="version-header">
+<div class="version-info">
+<h2>v1.7.15 <span class="version-tag">Stable</span></h2>
+</div>
+<span class="version-date">Released July 31, 2026</span>
+</div>
+<div class="version-content">
+<div class="version-description">
+                            Adds typed parameters and typed class fields (<code>def add(a: int, b: int)</code>, <code>class Point(x: int, y: int)</code>), typed loop variables and condition casts, type-aware casts on builtin arguments (<code>len(x: str)</code>, <code>sqrt(x: float)</code>, <code>rand_num(1: int, 100: int)</code>, <code>range(0: int, 10: int, 2: int)</code>), auto-inference for untyped <code>let</code>/<code>const</code> declarations with a warning nudge, a <code>range(start, end, step)</code> step argument, and stricter const immutability in both the VM and interpreter.
+                        </div>
+<div class="version-actions">
+<a class="source-btn" href="https://pypi.org/project/origin-or/1.7.15/" rel="noopener noreferrer" target="_blank">PyPI Package</a>
+<a class="source-btn" href="https://github.com/boblio-max/origin/tree/v1.7.15" rel="noopener noreferrer" target="_blank">Source Code</a>
+</div>
+</div>
+</div>
+<!-- v1.7.14 (July 2026) -->
+<div class="version-card">
+<div class="version-header">
+<div class="version-info">
+<h2>v1.7.14 <span class="version-tag">Stable</span></h2>
+</div>
+<span class="version-date">Released July 30, 2026</span>
+</div>
+<div class="version-content">
+<div class="version-description">
+                            Adds NN library for fine-tuning transformer models from pure Origin code. Includes <code>transformer.or</code> wrapper with LoRA support, bytecode VM fixes (function scope chaining, .or import inlining, premature HALT fix), scientific notation, <code>none</code> literal, global variable scoping fixes, and write/append node fixes.
+                        </div>
+<div class="version-actions">
+<a class="source-btn" href="https://pypi.org/project/origin-or/1.7.14/" rel="noopener noreferrer" target="_blank">PyPI Package</a>
+<a class="source-btn" href="https://github.com/boblio-max/origin/tree/v1.7.14" rel="noopener noreferrer" target="_blank">Source Code</a>
+</div>
+</div>
+</div>
+<!-- v1.7.13 (July 2026) -->
+<div class="version-card">
+<div class="version-header">
+<div class="version-info">
+<h2>v1.7.13 <span class="version-tag">Stable</span></h2>
+</div>
+<span class="version-date">Released July 30, 2026</span>
+</div>
+<div class="version-content">
+<div class="version-description">
+                            Initial NN library release with bytecode VM fixes. Includes <code>transformer.or</code> wrapper with LoRA support, function scope chaining, .or import inlining, and premature HALT fix.
+                        </div>
+<div class="version-actions">
+<a class="source-btn" href="https://pypi.org/project/origin-or/1.7.13/" rel="noopener noreferrer" target="_blank">PyPI Package</a>
+<a class="source-btn" href="https://github.com/boblio-max/origin/tree/v1.7.13" rel="noopener noreferrer" target="_blank">Source Code</a>
+</div>
+</div>
+</div>
+<!-- v1.7.11 (July 2026) -->
+<div class="version-card">
+<div class="version-header">
+<div class="version-info">
+<h2>v1.7.11 <span class="version-tag">Stable</span></h2>
+</div>
+<span class="version-date">Released July 3, 2026</span>
+</div>
+<div class="version-content">
+<div class="version-description">
+                            Adds native IMU sensor support — declare <code>mpu6050 address 0x68</code> and read <code>accel</code>, <code>gyro</code>, and <code>temp</code> directly. Includes interpreter mode (<code>origin i file.or</code>) alongside the VM backend.
+                        </div>
+<div class="version-actions">
+<a class="source-btn" href="https://pypi.org/project/origin-or/1.7.11/" rel="noopener noreferrer" target="_blank">PyPI Package</a>
+<a class="source-btn" href="https://github.com/boblio-max/origin/tree/v1.7.11" rel="noopener noreferrer" target="_blank">Source Code</a>
+</div>
+</div>
+</div>
+<!-- v1.7.10 (July 2026) -->
+<div class="version-card">
+<div class="version-header">
+<div class="version-info">
+<h2>v1.7.10 <span class="version-tag">Stable</span></h2>
+</div>
+<span class="version-date">Released July 2, 2026</span>
+</div>
+<div class="version-content">
+<div class="version-description">
+                            Fixed <code>ORIGIN_CODE</code> references in Java sources and Python bytecode VM files that leaked internal dev-folder paths into the consumer package. Published <code>origin-or</code> pip package to PyPI for one-command install on Raspberry Pi, macOS, and Linux.
+                        </div>
+<div class="version-actions">
+<a class="source-btn" href="https://pypi.org/project/origin-or/1.7.10/" rel="noopener noreferrer" target="_blank">PyPI Package</a>
+<a class="source-btn" href="https://github.com/boblio-max/origin/tree/v1.7.10" rel="noopener noreferrer" target="_blank">Source Code</a>
+</div>
+</div>
+</div>
+<!-- v1.7.9 (re-issued June 2026) -->
+<div class="version-card">
+<div class="version-header">
+<div class="version-info">
+<h2>v1.7.9 <span class="version-tag">Stable</span></h2>
+</div>
+<span class="version-date">Re-issued June 22, 2026</span>
+</div>
+<div class="version-content">
+<div class="version-description">
+                            The <strong>Origin v1.7.9 re-issue</strong>: the standalone Windows binary has been rebuilt against the v1.7.5 reference sources with the flat-layout imports normalized, and <code>secure_install.ps1</code> now hard-codes the SHA-256 of the new <code>origin.exe</code>. No language changes; same surface syntax as the original v1.7.9.
+                        </div>
+<div class="version-actions">
+<a class="download-btn" download="OriginInstallerV1.7.9.zip" href="/manus-storage/OriginInstallerV1.7.9_43ed4237.zip">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16">
+<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"></path>
+<polyline points="7 10 12 15 17 10"></polyline>
+<line x1="12" x2="12" y1="3"></line>
+</svg>
+                                Download .zip
+                            </a>
+<a class="source-btn" href="https://github.com/boblio-max/origin/tree/v1.7.9" rel="noopener noreferrer" target="_blank">Source
+                                Code</a>
+</div>
+</div>
+</div>
+<!-- v1.7.8 -->
+<div class="version-card">
+<div class="version-header">
+<div class="version-info">
+<h2>v1.7.8 <span class="version-tag">Stable</span></h2>
+</div>
+<span class="version-date">Released June 21, 2026</span>
+</div>
+<div class="version-content">
+<div class="version-description">
+                            The <strong>Origin v1.7.8 Release</strong> with improved library system, graph plotting library, and `calc.or` math library with class-based API.
+                        </div>
+<div class="version-actions">
+<a class="download-btn" download="OriginInstallerV1.7.8.zip" href="/manus-storage/OriginInstallerV1.7.8_ff596185.zip">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16">
+<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"></path>
+<polyline points="7 10 12 15 17 10"></polyline>
+<line x1="12" x2="12" y1="3"></line>
+</svg>
+                                Download .zip
+                            </a>
+<a class="source-btn" href="https://github.com/boblio-max/origin/tree/v1.7.8" rel="noopener noreferrer" target="_blank">Source
+                                Code</a>
+</div>
+</div>
+</div>
+<!-- v1.7.7 -->
+<div class="version-card">
+<div class="version-header">
+<div class="version-info">
+<h2>v1.7.7 <span class="version-tag">Stable</span></h2>
+</div>
+<span class="version-date">Released June 19, 2026</span>
+</div>
+<div class="version-content">
+<div class="version-description">
+                            The <strong>Origin v1.7.7 Release</strong> with refinements to the runtime and security installer, and standard library improvements.
+                        </div>
+<div class="version-actions">
+<a class="download-btn" download="OriginInstallerV1.7.7.zip" href="/manus-storage/OriginInstallerV1.7.7_c74ef5ba.zip">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16">
+<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"></path>
+<polyline points="7 10 12 15 17 10"></polyline>
+<line x1="12" x2="12" y1="3"></line>
+</svg>
+                                Download .zip
+                            </a>
+<a class="source-btn" href="https://github.com/boblio-max/origin/tree/v1.7.7" rel="noopener noreferrer" target="_blank">Source
+                                Code</a>
+</div>
+</div>
+</div>
+<!-- v1.7.6 -->
+<div class="version-card">
+<div class="version-header">
+<div class="version-info">
+<h2>v1.7.6 <span class="version-tag">Stable</span></h2>
+</div>
+<span class="version-date">Released May 16, 2026</span>
+</div>
+<div class="version-content">
+<div class="version-description">
+                            The <strong>Origin v1.7.6 Release</strong> brings improved scope management, an integrated bytecode compiler, and bug fixes to the standard library.
+                        </div>
+<div class="version-actions">
+<a class="download-btn" download="OriginInstallerV1.7.6.zip" href="/manus-storage/OriginInstallerV1.7.6_dfcae48f.zip">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16">
+<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"></path>
+<polyline points="7 10 12 15 17 10"></polyline>
+<line x1="12" x2="12" y1="15" y2="3"></line>
+</svg>
+                                Download .zip
+                            </a>
+<a class="source-btn" href="https://github.com/boblio-max/origin/tree/v1.7.6" rel="noopener noreferrer" target="_blank">Source
+                                Code</a>
+</div>
+</div>
+</div>
+<!-- v1.7.5 -->
+<div class="version-card">
+<div class="version-header">
+<div class="version-info">
+<h2>v1.7.5 <span class="version-tag">Stable</span></h2>
+</div>
+<span class="version-date">Released May 16, 2026</span>
+</div>
+<div class="version-content">
+<div class="version-description">
+                            The <strong>Stable Release</strong> of the <strong>Origin Programming Language</strong>.
+                            This release marks the start of the language, with the documentation and the compiler being
+                            released for the first time.
+                        </div>
+<div class="version-actions">
+<a class="download-btn" download="OriginInstallerV1.7.5.zip" href="/manus-storage/OriginInstallerV1.7.5_6fa9f473.zip">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16">
+<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v4"></path>
+<polyline points="7 10 12 15 17 10"></polyline>
+<line x1="12" x2="12" y1="15" y2="3"></line>
+</svg>
+                                Download .zip
+                            </a>
+<a class="source-btn" href="https://github.com/boblio-max/origin/tree/v1.7.5" rel="noopener noreferrer" target="_blank">Source
+                                Code</a>
+</div>
+</div>
+</div>
+<!-- Add more versions here as they become legacy -->
+</div>
+</div>
+</main>
+
+</main><footer class="site-footer"><div class="container footer-top"><div><a class="wordmark" href="/"><img src="/images/origin-mark.svg" alt="" width="34" height="34">origin<span class="wordmark-dot">.</span></a><p>A little language for the things<br>that make a big difference.</p><a class="systems-link" href="/osf.html">PART OF ORIGIN SYSTEMS ↗</a></div><div class="footer-column"><span>THE LANGUAGE</span><a href="/docs.html">Documentation</a><a href="/tutorials.html">Tutorials</a><a href="/download.html">Download</a><a href="/cli.html">Origin CLI</a><a href="/repl.html">Try in your browser</a></div><div class="footer-column"><span>THE COMMUNITY</span><a href="https://github.com/boblio-max/origin" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="/community.html">Join the conversation</a><a href="/osf.html">Origin Systems</a><a href="/support.html">Support</a><a href="/others.html">Resources & brand assets</a></div></div><div class="container footer-bottom"><span>© 2026 Origin Systems. Built with intent.</span><a href="https://github.com/boblio-max/origin/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Open source. Open possibilities. ↗</a><a href="/archives.html">Previous releases</a></div></footer><script defer src="/site.js"></script></body></html>
