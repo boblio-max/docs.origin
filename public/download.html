@@ -31,14 +31,10 @@
 <a class="btn btn-primary" href="/repl.html">Launch REPL</a>
 </div>
 <div class="platform-card">
-<h3>Origin CLI <span class="badge badge-new">NEW</span></h3>
-<p>Install with one command. No Python required. Works on macOS, Linux, and Windows.</p>
-<pre><code># macOS / Linux
-curl -fsSL https://docs-origin.onrender.com/cliinstall.sh | sh
-
-# Windows (PowerShell)
-irm https://docs-origin.onrender.com/cliinstall.ps1 | iex</code></pre>
-<a class="btn btn-primary" href="/cli.html">CLI Docs</a>
+<h3>Install with pip</h3>
+<p>Origin is a Python package requiring Python 3.10+. Install it once, then run <code>.or</code> files on any platform.</p>
+<pre><code>pip install origin-or</code></pre>
+<a class="btn btn-primary" href="/cli.html">Install &amp; run guide</a>
 </div>
 <div class="platform-card npm-card">
 <h3>Raspberry Pi / ARM Linux <span class="badge badge-new">NEW</span></h3>
@@ -49,12 +45,9 @@ irm https://docs-origin.onrender.com/cliinstall.ps1 | iex</code></pre>
 </div>
 <div class="platform-card">
 <h3>Windows (x64)</h3>
-<p>Native <code>origin.exe</code> bundled with the PowerShell secure installer.</p>
-<a class="btn btn-primary" download="OriginInstallerV1.7.35.zip" href="/manus-storage/OriginInstallerV1.7.32_e6bda496.zip">Download .zip</a>
-<pre><code>Expand-Archive .\OriginInstallerV1.7.35.zip
-cd OriginInstallerV1.7.35
-.\secure_install.ps1
-origin --version</code></pre>
+<p>Install with pip (Python 3.10+). A standalone <code>origin.exe</code> installer is also available on the GitHub releases page.</p>
+<pre><code>pip install origin-or</code></pre>
+<a class="btn btn-primary" href="https://github.com/boblio-max/origin/releases">View releases</a>
 </div>
 <div class="platform-card">
 <h3>macOS (Universal) <span class="badge badge-new">pip</span></h3>
@@ -74,50 +67,16 @@ origin hello.or</code></pre>
 <h2 class="section-title">What's new in v1.7.35?</h2>
 <div class="content-grid">
 <div class="content-block">
-<p><strong>Execute command support:</strong> the <code>execute command "..."</code> statement runs a shell command (PowerShell on Windows) and captures its stdout.</p>
-<p>The bundled <code>origin.toml</code> carries a JS-shaped dialect plus the <code>test</code> mapping; the bytecode VM precompiles exact dialect mappings.</p>
+<p>The bundled <code>origin.toml</code> carries dialect mappings (JS/Python/shorthand) that expand to real Origin at parse time. Shell access is available through <code>py { }</code> blocks using Python's standard library.</p>
 <ul>
-<li>• <strong>execute:</strong> <code>execute command "echo hi"</code> runs a shell command and returns its output.</li>
-<li>• <strong>Version bump:</strong> v1.7.31 → v1.7.32 across pip package, CLI, installer, and docs.</li>
+<li>• <strong>Version:</strong> origin-or v1.7.35 on PyPI.</li>
 </ul>
 </div>
 </div>
 </section>
 <section class="section container" id="bytecode-vm">
-<h2 class="section-title">Bytecode VM &amp; Native Performance</h2>
-<p>Origin v1.8 introduces a bytecode compiler and stack-based virtual machine that replaces the
-           AST-to-Python code generator. The VM is available in three backends, each with a different
-           speed profile:</p>
-<div aria-label="Scrollable reference table" class="table-scroll" role="region" tabindex="0"><table class="compare-table">
-<thead>
-<tr>
-<th>Backend</th>
-<th>Speed (vs Python interpreter)</th>
-<th>Setup</th>
-<th>Best for</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Python bytecode VM</strong></td>
-<td>~3-5x faster</td>
-<td>Included in <code>pip install</code></td>
-<td>General use, Raspberry Pi</td>
-</tr>
-<tr>
-<td><strong>Java VM</strong> <span class="badge badge-fast">10-50x</span></td>
-<td>~10-50x faster</td>
-<td><code>apt install openjdk-17-jdk</code></td>
-<td>Performance-critical workloads</td>
-</tr>
-<tr>
-<td><strong>GraalVM native</strong> <span class="badge badge-fast">20-80x</span></td>
-<td>~20-80x faster</td>
-<td>Build once with native-image</td>
-<td>Embedded systems, production</td>
-</tr>
-</tbody>
-</table></div>
+<h2 class="section-title">Bytecode VM</h2>
+<p>Origin runs your programs on a stack-based bytecode virtual machine by default. An AST-to-Python interpreter is available as a fallback (<code>origin i &lt;file&gt;</code>). No performance claims are made — speed depends on your program and hardware.</p>
 <h3>Run with the bytecode VM</h3>
 <p>The bytecode VM is available in the <code>origin-or</code> pip package. Use it programmatically:</p>
 <pre><code>from origin.lexer import lex
@@ -131,19 +90,7 @@ ast = Parser(tokens).program()
 compiler = Compiler()
 compiler.compile(ast)
 sVM(compiler.bytecode, compiler.constants).run()</code></pre>
-<h3>Java VM on Raspberry Pi</h3>
-<p>The Java VM is a 1:1 port of the Python bytecode VM, with JIT compilation via the HotSpot
-           JVM for 10-50x speed over the Python interpreter. Source is bundled in the pip package:</p>
-<pre><code># On your Pi:
-sudo apt install openjdk-17-jdk
-cd ~/.local/lib/python3.11/site-packages/origin/bc/JavaImplement
-javac *.java
 
-# Compile .or → .obc on any machine:
-python -m origin.bc.dump_obc hello.or hello.obc
-
-# Copy hello.obc to Pi and run:
-java Main hello.obc</code></pre>
 </section>
 <section class="section container" id="pi-hardware">
 <h2 class="section-title">Raspberry Pi hardware support</h2>
@@ -203,8 +150,7 @@ for i in range(0, 10) {
                     </div>
 </div>
 <p>
-                    From there, run any <code>.or</code> script: <code>origin hello.or</code>, or compile one
-                    to a fresh standalone binary with <code>origin build my_app.or</code>.
+                    From there, run any <code>.or</code> script: <code>origin hello.or</code>. Standalone binaries are built with PyInstaller (install the <code>build</code> extra: <code>pip install origin-or[build]</code>).
                 </p>
 </div>
 </div>

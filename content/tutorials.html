@@ -188,13 +188,7 @@ print 7 // 2       # 3
 
     <section class="section container">
         <h2 class="section-title">Building a standalone binary</h2>
-        <p>Compile any <code>.or</code> script into a standalone executable with <code>build</code>:</p>
-        <div class="terminal-window" style="margin: 1rem 0; padding: 1rem;">
-            <div class="terminal-line"><span class="prompt">$</span> origin build my_app.or</div>
-            <div class="terminal-line" style="color: var(--text-muted); margin-top: 0.25rem;">Building standalone binary...</div>
-            <div class="terminal-line" style="color: var(--text-muted);">Output: dist/my_app.exe</div>
-        </div>
-        <p>The output is a zero-dependency executable — no Python or Origin install needed on the target machine.</p>
+        <p>Origin can be bundled into a standalone executable with PyInstaller (install the <code>build</code> extra: <code>pip install origin-or[build]</code>). The bundled executable includes a Python interpreter, so the target machine does not need Python or Origin installed.</p>
     </section>
 
     <footer>

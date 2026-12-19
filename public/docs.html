@@ -69,9 +69,9 @@
 </aside>
 <main class="docs-content" id="main-content">
 <div class="docs-header">
-<span class="version-badge">Origin v1.7.30 · Stable</span>
+<span class="version-badge">Origin v1.7.35 · Stable</span>
 <h1>Documentation</h1>
-<p class="subtitle">Complete reference for the Origin programming language v1.7.30 — hardware-first, Python-native, with a bytecode VM by default.</p>
+<p class="subtitle">Complete reference for the Origin programming language v1.7.35 — hardware-first, Python-native, with a bytecode VM by default.</p>
 <div class="callout">
 <strong>v1.7.30 update:</strong> adds the <code>open "file", "mode" as f</code> statement (new <code>OPEN_FILE</code> opcode; path/mode accept f-strings) and a dialect guard so template mappings no longer hijack keyword-led lines. See <a href="#io">Input / Output</a>. <strong>v1.7.29</strong> shipped two dialect shorthands by default — <code>"let $n:int = $v" _ "$n:$v"</code> and <code>"print $n" _ "p $n"</code>. <strong>v1.7.28</strong> introduced dialect support and the modular package layout (lexer / parser / interpreter / classes subpackages) with the bytecode VM as the default backend (<code>origin app.or</code>) and the AST interpreter on <code>origin i app.or</code>.
                 </div>
@@ -84,14 +84,9 @@
 <p>Install Origin, write a <code>.or</code> file, run it. Three paths:</p>
 <h3>Option A — pip (Windows, macOS, Linux, Raspberry Pi)</h3>
 <pre><code>pip install origin-or
-origin --version   # Origin Programming Language v1.7.30</code></pre>
+origin --version   # Origin Programming Language v1.7.35</code></pre>
 <h3>Option B — Windows installer</h3>
-<pre><code>Expand-Archive .\OriginInstallerV1.7.30.zip
-cd OriginInstallerV1.7.30
-.\secure_install.ps1
-origin --version</code></pre>
-<h3>Option C — Raspberry Pi one-liner</h3>
-<pre><code>curl -sSL https://origin.dev/install.sh | bash</code></pre>
+<p>A standalone <code>origin.exe</code> installer is available on the <a href="https://github.com/boblio-max/origin/releases">GitHub releases page</a>. Run the included <code>secure_install.ps1</code>, then <code>origin --version</code>.</p>
 <h3>Hello, Origin</h3>
 <pre><code># helloworld.or
 let name: str = "Origin"
@@ -121,7 +116,7 @@ origin i hello.or      # AST-to-Python interpreter (fallback)</code></pre>
 <div aria-label="Scrollable reference table" class="table-scroll" role="region" tabindex="0"><table>
 <thead><tr><th>Backend</th><th>Command</th><th>How it works</th><th>Use when</th></tr></thead>
 <tbody>
-<tr><td><code>VM</code></td><td><code>origin app.or</code></td><td>Compiles AST → stack bytecode (<code>bc/to_byte.py</code>), runs on <code>bc/svm.py</code></td><td>Default. Faster, type-checked, dialect-aware.</td></tr>
+<tr><td><code>VM</code></td><td><code>origin app.or</code></td><td>Compiles AST → stack bytecode (<code>bc/to_byte.py</code>), runs on <code>bc/svm.py</code></td><td>Default. Type-checked, dialect-aware.</td></tr>
 <tr><td><code>Interpreter</code></td><td><code>origin i app.or</code></td><td>Generates Python source per node, <code>exec</code>s it</td><td>Debugging codegen, exe fallback, <code>py { }</code> inspection.</td></tr>
 </tbody>
 </table></div>
@@ -614,7 +609,7 @@ print x + 1</code></pre>
 <!-- ============================================================ -->
 <section id="hardware">
 <h2>Hardware Control</h2>
-<p>First-class robotics support. Servo angles clamp to 0–180° at the compiler — no stripped gears, no runtime guards.</p>
+<p>First-class robotics support. Servo angles are clamped to 0–180° by design to protect hardware. Clamping runs at execution time on supported hardware.</p>
 <h3>Servo Control</h3>
 <pre><code>set servo.angle 1, 90
 
@@ -681,9 +676,7 @@ i2c.write(0x48, 0x01, 0xFF)          # write a byte</code></pre>
 <!-- ============================================================ -->
 <section id="binary">
 <h2>Binary Builder</h2>
-<p>Compile scripts to standalone executables with PyInstaller. No Python or Origin needed on the target.</p>
-<pre><code>origin build my_robot.or
-# my_robot.exe (Windows) / my_robot (Linux/Mac)</code></pre>
+<p>Standalone executables are built with PyInstaller (install the build extra: <code>pip install origin-or[build]</code>). The bundled executable includes a Python interpreter, so the target machine does not need Python or Origin installed. Bundle times and executable size vary with your script and its imports.</p>
 <p>Imported <code>.or</code> modules are bundled automatically.</p>
 </section>
 <!-- ============================================================ -->
@@ -723,8 +716,7 @@ i2c.write(0x48, 0x01, 0xFF)          # write a byte</code></pre>
 <pre><code>exec "other_script.or"</code></pre>
 <p>Spawns a separate process for the target file. Useful for multi-file orchestration.</p>
 <h3>Run a shell command</h3>
-<pre><code>run command "echo hello"</code></pre>
-<p>Executes via <code>subprocess.run</code>. Same trust rules as <code>py { }</code>.</p>
+<p>Origin has no built-in shell command statement. Use a <code>py { }</code> block with Python's <code>subprocess</code> module for shell access. Same trust rules as <code>py { }</code> — it executes arbitrary code.</p>
 </section>
 <!-- ============================================================ -->
 <!-- CLI                                                           -->
@@ -732,10 +724,9 @@ i2c.write(0x48, 0x01, 0xFF)          # write a byte</code></pre>
 <section id="cli">
 <h2>CLI Reference</h2>
 <pre><code>origin &lt;file.or&gt;          # run on the bytecode VM (default)
-origin i &lt;file.or&gt;        # run on the AST interpreter
-origin build &lt;file.or&gt;    # build a standalone binary
+origin i &lt;file.or&gt;        # run on the AST interpreter (fallback)
 origin --version           # print version</code></pre>
-<p>Dev runners (from <code>origin-dev/ORIGIN_CODE/runners/</code>): <code>runnerTOML.py &lt;file.or&gt;</code> runs with dialect resolution and <code>--gen</code> rebuilds <code>origin_bytecode.toml</code>; <code>runnerMOD.py</code>, <code>runnerSVM.py</code>, and <code>runnerIR.py</code> cover modular, Rust-bridge, and IR experiments.</p>
+<p>Standalone binaries are built with PyInstaller (install the <code>build</code> extra: <code>pip install origin-or[build]</code>) rather than an <code>origin build</code> command.</p>
 </section>
 <!-- ============================================================ -->
 <!-- TROUBLESHOOTING                                               -->
@@ -763,12 +754,13 @@ origin --version           # print version</code></pre>
 <div aria-label="Scrollable reference table" class="table-scroll" role="region" tabindex="0"><table>
 <thead><tr><th>Version</th><th>Highlights</th></tr></thead>
 <tbody>
+<tr><td><code>v1.7.35</code></td><td>Current stable release on PyPI. Bytecode VM by default; dialect mappings via <code>origin.toml</code>; hardware primitives with <code>[SIM]</code> stubs off-device.</td></tr>
 <tr><td><code>v1.7.30</code></td><td><code>open "file", "mode" as f</code> statement (<code>OPEN_FILE</code> opcode, f-string paths); dialect template guard for keyword-led lines.</td></tr>
 <tr><td><code>v1.7.29</code></td><td>Ships <code>x:5</code> and <code>p x</code> dialect shorthands by default; version bumps + installer refresh.</td></tr>
 <tr><td><code>v1.7.28</code></td><td>Dialect support (TOML table, template captures, inline VM expansion); modular layout (lexer/parser/interpreter/classes subpackages).</td></tr>
 <tr><td><code>v1.7.27</code></td><td>Modular package groundwork; VM as default backend.</td></tr>
 <tr><td><code>v1.7.24</code></td><td>Bytecode VM stability.</td></tr>
-<tr><td><code>v1.7.21</code></td><td><code>import gui</code> automation, <code>run command</code>, VM fixes (parallel isolation, <code>0xFF</code>, hardware calls).</td></tr>
+<tr><td><code>v1.7.21</code></td><td><code>import gui</code> automation (<code>pyautogui</code>, installed separately); VM fixes (parallel isolation, <code>0xFF</code>, hardware calls).</td></tr>
 <tr><td><code>v1.7.19</code></td><td>Multi-assignment <code>let a, b = 1, 2</code> with per-name types; stricter <code>let</code> checking; <code>__file__</code>; transformer lib.</td></tr>
 <tr><td><code>v1.7.18</code></td><td><code>floor</code>/<code>ceil</code>, <code>//</code> floor division, <code>skip</code> alias, caret diagnostics.</td></tr>
 </tbody>

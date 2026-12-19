@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f1e9"><title>Welcome to Origin</title><meta name="description" content="LogOr and the Origin ecosystem: reliable tools for robotics telemetry, regression testing, and hardware-first development."><meta name="keywords" content="Origin, programming language, robotics, Python, Origin Systems"><meta property="og:type" content="website"><meta property="og:title" content="Welcome to Origin"><meta property="og:description" content="LogOr and the Origin ecosystem: reliable tools for robotics telemetry, regression testing, and hardware-first development."><meta property="og:site_name" content="Origin"><meta name="twitter:card" content="summary"><link rel="icon" type="image/svg+xml" href="/images/origin-mark.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css"></head><body class="inner-page page-logOr"><a class="skip-link" href="#main-content">Skip to content</a>
-    <div class="announcement"><a href="/download.html#whats-new"><span class="announcement-tag">NEW RELEASE</span> Origin 1.7.33 is here <span class="announcement-detail">— a little more powerful.</span><span aria-hidden="true">↗</span></a></div>
+    <div class="announcement"><a href="/download.html#whats-new"><span class="announcement-tag">NEW RELEASE</span> Origin 1.7.35 is here <span class="announcement-detail">— a little more powerful.</span><span aria-hidden="true">↗</span></a></div>
     <nav class="site-nav" aria-label="Main navigation"><div class="nav-inner"><a class="wordmark" href="/">origin<span class="wordmark-dot">.</span></a>
     <div class="nav-links" id="navigation"><a href="/docs.html">Documentation</a><a href="/tutorials.html">Learn</a><a href="/community.html">Community</a><a href="/osf.html">Origin Systems</a><a class="mobile-download" href="/download.html">Download Origin ↗</a></div><a class="nav-download" href="/download.html">Download <span aria-hidden="true">↗</span></a><button class="menu-toggle" aria-label="Open navigation" aria-controls="navigation" aria-expanded="false"><span></span><span></span></button></div></nav><main id="main-content">
 
@@ -7,15 +7,15 @@
 <h1 align="left" class="hero-title">
 <span id="typing-text"></span><span class="cursor">|</span>
 </h1>
-<p align="left">A hardware-first, domain-specific language built for robotics, AI, and low-latency systems. Expressive syntax meets reliable control.</p>
+<p align="left">A hardware-first programming language for robotics and embedded control. Expressive syntax, Python-native.</p>
 <div class="hero-actions">
-<a align="left" class="btn btn-primary" href="/download.html">Download v1.7.20</a>
+<a align="left" class="btn btn-primary" href="/download.html">Download v1.7.35</a>
 <a class="btn btn-secondary" href="/docs.html">Documentation</a>
 </div>
 <div class="terminal-window">
-<div class="terminal-line"><span class="prompt">$</span> origin run hello.or</div>
+<div class="terminal-line"><span class="prompt">$</span> origin hello.or</div>
 <div class="terminal-line">[sys] Servo 1 initialized at 90°</div>
-<div class="terminal-line">[sys] Execution completed in 12ms</div>
+<div class="terminal-line">Hello, Origin!</div>
 </div>
 </header>
 <section class="section container">
@@ -34,24 +34,21 @@
 <p>Formal error handling with try-except blocks ensures system stability during complex robotics tasks.</p>
 </div>
 <div class="content-block">
-<h3>AI-Native by Design</h3>
-<p>Origin's English-like, unambiguous syntax reads naturally to humans and language models alike, helping AI assistants generate correct, production-ready code on the first try — fewer rewrites, less debugging, faster iteration.</p>
+<h3>Readable by Design</h3>
+<p>Origin's English-like syntax reads naturally, which makes it easier to read and maintain — for people and for AI assistants alike.</p>
 </div>
 </div>
 </section>
 <section class="section container">
-<h2 class="section-title">v1.7.20 Stable Now Live</h2>
+<h2 class="section-title">Current release: v1.7.35</h2>
 <div class="content-grid">
 <div class="content-block">
-<p>The v1.7.20 release adds a GUI automation library and a <code>run command</code> shell construct, plus bytecode VM stability fixes. It builds on the v1.7.19 additions of multi-assignment declarations (<code>let a, b = 1, 2</code>), <code>__file__</code> support, and the expanded transformer library. Origin is designed to be the ultimate bridge between software logic and hardware execution.</p>
+<p>Origin v1.7.35 is the stable release on PyPI (<code>pip install origin-or</code>). It includes the bytecode VM by default, an AST-to-Python interpreter fallback, dialect mappings (<code>origin.toml</code>), hardware primitives with <code>[SIM]</code> stubs off-device, and the standard library (<code>calc</code>, <code>graph</code>, <code>gui</code>, <code>transformer</code>).</p>
 <div>
-<p><strong>• GUI Automation (New in v1.7.20):</strong> <code>import gui</code> — a <code>GUI</code> class wrapping <code>pyautogui</code> for mouse, keyboard, screenshot and dialogs (<code>moveTo</code>, <code>click</code>, <code>typewrite</code>, <code>screenshot</code>, <code>alert</code> and more).</p>
-<p><strong>• Run Command (New in v1.7.20):</strong> <code>run command "echo hello"</code> executes shell commands via <code>subprocess.run</code> for system automation.</p>
-<p><strong>• VM Reliability (v1.7.20):</strong> Isolated <code>parallel</code> threads, <code>0xFF</code> read fix, and hardware-call constant handling.</p>
-<p><strong>• Multi-Assignment (v1.7.19):</strong> Declare several variables at once — <code>let a, b = 1, 2</code> — with per-name type annotations (<code>let p, q: int, str = 6, "hi"</code>) checked in both the interpreter and the bytecode VM.</p>
-<p><strong>• Stricter Type Checking:</strong> <code>let</code> declarations are now type-checked consistently across all three backends (interpreter, VM, and compiler).</p>
-<p><strong>• <code>__file__</code> Support:</strong> Library imports can resolve relative to the running script, so bundled libraries work inside the pip package and standalone binary.</p>
-<p><strong>• Expanded Transformer Library:</strong> The built-in HuggingFace-style <code>transformer</code> library now ships device selection, tokenization, text generation, model evaluation, LoRA adapters, and a one-shot <code>run_pipeline</code> fine-tuner.</p>
+<p><strong>• GUI Automation:</strong> <code>import gui</code> wraps <code>pyautogui</code> (<code>moveTo</code>, <code>click</code>, <code>typewrite</code>, <code>screenshot</code>, <code>alert</code>). Requires <code>pyautogui</code> to be installed separately.</p>
+<p><strong>• Multi-Assignment:</strong> <code>let a, b = 1, 2</code> with per-name type annotations.</p>
+<p><strong>• Type Checking:</strong> <code>let</code> declarations are type-checked on the VM; the interpreter may defer some checks.</p>
+<p><strong>• <code>__file__</code> Support:</strong> Library imports resolve relative to the running script.</p>
 </div>
 </div></div></section>
 
